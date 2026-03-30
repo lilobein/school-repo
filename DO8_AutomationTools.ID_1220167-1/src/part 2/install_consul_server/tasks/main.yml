@@ -1,0 +1,9 @@
+---
+- name: install consul server
+  ansible.builtin.get_url:
+    url: https://apt.releases.hashicorp.com/gpg
+    dest: /usr/share/keyrings/hashicorp-archive-keyrings.gpg
+    mode: '0644'
+  become: yes
+
+

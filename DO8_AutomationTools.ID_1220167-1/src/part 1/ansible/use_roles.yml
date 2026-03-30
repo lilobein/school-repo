@@ -1,0 +1,8 @@
+---
+- name: Docker_for_node01
+  hosts: node01
+  become: yes
+  tasks:
+    - name: Application_role
+      include_role:
+        name: application

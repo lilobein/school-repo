@@ -1,0 +1,8 @@
+---
+- name: apache_and_post_for_node02
+  hosts: node02
+  become: yes
+  tasks:
+    - name: install_apache
+      include_role:
+        name: apache

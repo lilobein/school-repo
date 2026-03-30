@@ -1,0 +1,40 @@
+ENV['VAGRANT_SERVER_URL'] = 'https://vagrant.elab.pro'
+Vagrant.configure("2") do |config|
+  config.vm.define "manager" do |m|
+    m.vm.box = "ubuntu/jammy64"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "manager"
+      vb.gui = false
+      vb.memory = "2048"
+      vb.cpus = 1
+    end
+    m.vm.hostname = "manager"
+    m.vm.network "private_network", ip: "192.168.56.10"
+    m.vm.network "forwarded_port", guest:8007,  host: 8007
+    m.vm.network "forwarded_port", guest:8001,  host: 8001
+  end
+
+  config.vm.define "node01" do |n1|
+    n1.vm.box = "ubuntu/jammy64"
+    n1.vm.provider "virtualbox" do |vb|
+      vb.name = "node01"
+      vb.gui = false
+      vb.memory = "2048"
+      vb.cpus = 1
+    end
+    n1.vm.hostname = "node01"
+    n1.vm.network "private_network", ip: "192.168.56.11"
+  end
+
+  config.vm.define "node02" do |n2|
+    n2.vm.box = "ubuntu/jammy64"
+    n2.vm.provider "virtualbox" do |vb|
+      vb.name = "node02"
+      vb.gui = false
+      vb.memory = "2048"
+      vb.cpus = 1
+    end
+    n2.vm.hostname = "node02"
+    n2.vm.network "private_network", ip: "192.168.56.12"
+  end
+end

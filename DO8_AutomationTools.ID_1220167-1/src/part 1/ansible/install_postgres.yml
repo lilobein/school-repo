@@ -1,0 +1,8 @@
+---
+- name: postgres_for_node02
+  hosts: node02
+  become: yes
+  tasks:
+    - name: post
+      include_role:
+        name: postgres

@@ -1,0 +1,46 @@
+---
+- name: add postgres key
+  apt_key:
+    url:  https://www.postgresql.org/media/keys/ACCC4CF8.asc
+
+- name: add postgres repos
+  apt_repository:
+    repo: deb http://apt.postgresql.org/pub/repos/apt/ {{ ansible_distribution_release }}-pgdg main
+
+- name: install_postgresql
+  apt:
+    name: postgresql-18
+    update_cache: yes
+
+- name: install psycopg
+  apt:
+    name: python3-psycopg2
+    state: present
+  become: yes
+
+- name: init-db
+  postgresql_db:
+    name: hahashechka
+    state: present
+  become: yes
+  become_user: postgres 
+
+- name: init tables for hahashechka
+  postgresql_query:
+    db: hahashechka
+    query: " CREATE TABLE IF NOT EXISTS haha_table (
+        id INT PRIMARY KEY) "
+    login_user: postgres
+  become: yes
+  become_user: postgres
+
+- name: init data
+  postgresql_query:
+    db: hahashechka
+    query: "INSERT INTO haha_table (id) VALUES ({{ item.id }}) "
+  become_user: postgres
+  become: yes
+  loop:
+    - { id: 1 }
+    - { id: 2 }
+    - { id: 3 }

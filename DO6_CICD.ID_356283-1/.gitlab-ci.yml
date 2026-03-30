@@ -1,0 +1,39 @@
+stages:
+    - build
+    - style_check
+    - tests
+    - deploy
+    
+build-do:
+    stage: build
+    script:
+       - cd code-samples
+       - make
+    artifacts:
+        paths:
+            - code-samples/DO
+        expire_in: 30 days
+    allow_failure: false
+
+code_style_check:
+    stage: style_check
+    script:
+        - cd code-samples
+        - clang-format -n --Werror main.c
+    allow_failure: false
+
+integrated_tests:
+    stage: tests
+    script:
+        - python3 src/test.py
+    allow_failure: false
+
+deploy_start:
+    stage: deploy
+    script:
+        - chmod +x src/cd.sh
+        - bash src/cd.sh
+    allow_failure: false
+    when: manual
+    environment:
+        name: deploy

@@ -1,0 +1,51 @@
+- name: docker_install
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: install_dependencies_for_docker
+      apt:
+        name: "{{item}}"
+        state: present
+        update_cache: yes
+      loop:
+        - apt-transport-https
+        - ca-certificates
+        - curl
+        - gnupg-agent
+        - software-properties-common
+    - name: add_key_for_docker
+      apt_key:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        state: present
+
+    - name: add_docker_repos
+      apt_repository:
+        repo: deb https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable
+        state: present
+
+    - name: install_docker
+      apt:
+        name: "{{item}}"
+        state: latest
+        update_cache: yes
+      loop:
+        - docker-ce
+        - docker-ce-cli
+        - containerd.io
+    - name: check_active_dock
+      service:
+        name: docker
+        state: started
+        enabled: yes  
+    
+    - name: copy_services
+      copy:
+        src: /home/vagrant/services/docker-compose.yml
+        dest: /home/vagrant/services/docker-compose.yml
+        owner: vagrant
+        group: vagrant
+        mode: 0755
+    
+    - name: run_docker_compose
+      command: docker compose -f /home/vagrant/services/docker-compose.yml up -d

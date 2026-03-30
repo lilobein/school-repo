@@ -1,0 +1,10 @@
+- name: kill_trash
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: remove
+      file:
+        path: /etc/apt/sources.list.d/download_docker_com_linux_ubuntu.list
+        state: absent
+

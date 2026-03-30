@@ -1,0 +1,11 @@
+
+services:
+  server:
+    build: my_server/
+
+  nginx_my:
+    image: nginx:latest
+    volumes: 
+      - /mnt/d/Users/diana/Documents/school21/DO5_SimpleDocker.ID_356282-1/src/task6/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports: 
+      - 80:8080
